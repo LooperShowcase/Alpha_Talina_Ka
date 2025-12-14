@@ -1,0 +1,150 @@
+/* --- Global Improvements & Modern Reset --- */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; /* Modern, clean font stack */
+    background-color: rgb(109, 156, 209);
+    color: #333; /* Default text color for better contrast */
+    line-height: 1.6;
+    overflow-x: hidden; /* Prevent horizontal scroll on mobile */
+    transition: background-color 0.5s ease; /* Smooth body background transition */
+}
+
+h1 {
+    color: rgb(7, 63, 128);
+    margin-bottom: 20px;
+    /* Smooth entrance animation for main titles */
+    animation: fadeInDown 0.8s ease-out; 
+}
+
+/* --- Animations Keyframes --- */
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+
+/* --- Navbar Improvements (Visuals Only) --- */
+/* Assuming a class/element for the navbar container. Adjust selector as needed. */
+nav.navbar { 
+    background-color: #fff; /* Clean white background */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+    padding: 10px 5%; /* Add some padding, responsive adjustment below */
+    position: sticky; /* Keeps the navbar at the top as requested */
+    top: 0;
+    z-index: 1000;
+    /* Ensure existing navbar structure uses modern layout inside */
+    display: flex; 
+    justify-content: space-between; /* Space out logo and links */
+    align-items: center; /* Vertically center items */
+}
+
+/* Assuming links inside the navbar */
+nav.navbar a {
+    color: rgb(7, 63, 128);
+    text-decoration: none;
+    padding: 10px 15px;
+    transition: color 0.3s ease, transform 0.2s ease; /* Smooth transitions for effects */
+}
+
+nav.navbar a:hover {
+    color: rgb(109, 156, 209); /* Hover color change */
+    transform: translateY(-2px); /* Slight lift effect */
+    text-decoration: underline;
+}
+
+/* --- New Section: Responsive Main Content Container --- */
+/* Add this class to a wrapping div around your content */
+.container {
+    max-width: 1200px;
+    margin: 40px auto; /* Centers the container on large screens */
+    padding: 0 5%; /* Ensures padding on small screens */
+    animation: fadeIn 1s ease-out; /* Main content fade in */
+}
+
+
+/* --- New Section: Example Modern Layout & Component (Flexbox/Grid) --- */
+/* If you have cards or sections, use this pattern */
+.grid-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.card:hover {
+    transform: translateY(-5px); /* Lift on hover */
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+
+/* --- New Section: Responsive Design Media Queries --- */
+
+/* Mobile devices (max 600px) */
+@media (max-width: 600px) {
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    nav.navbar {
+        padding: 10px 20px; /* Tighter padding for mobile nav */
+    }
+
+    /* Assuming navbar links are in a mobile menu system, ensure they stack or fit well */
+    nav.navbar .nav-links {
+        flex-direction: column; 
+        align-items: flex-start;
+    }
+}
+
+/* Tablet devices (601px to 1024px) */
+@media (min-width: 601px) and (max-width: 1024px) {
+    .container {
+        padding: 0 3%;
+    }
+}
+
+/* Desktop devices (min 1025px) - already handled by default styles */
+
+
+    ul#navbar {
+      list-style-type: none;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #333;
+    }
+
+    #navbar li {
+      float: left;
+    }
+
+    li a {
+    display: block;
+    color: white;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+    }
+
+    li a:hover {
+    background-color: #111;
+    }
